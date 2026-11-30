@@ -103,7 +103,7 @@
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+    <main class="overflow-x-clip max-w-7xl mx-auto px-4 py-8 space-y-8">
 
         <section class="card border-l-4 border-slate-600">
             <h3 class="text-base font-bold text-gray-800 mb-4 flex items-center justify-between">
@@ -317,7 +317,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="card lg:col-span-2">
                 <h2 class="text-xl font-bold text-gray-800 mb-4 md:mb-6">投資組合明細</h2>
-                <div class="w-full overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
+                <div class="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
                     <table class="w-full min-w-[700px] md:min-w-[900px] text-sm">
                         <thead>
                             <tr class="bg-gray-50 text-gray-600 border-b border-gray-200">
@@ -629,7 +629,7 @@
                 <div class="card border-l-4 border-indigo-500 p-5">
                     <label class="block text-sm font-bold text-gray-600 mb-2">選擇提領策略</label>
                     <div class="flex items-center gap-2">
-                        <select id="withdraw-strategy" class="flex-grow border-2 border-gray-200 rounded-lg p-2 text-gray-700 font-medium focus:border-indigo-500 focus:outline-none" onchange="updateStrategyDesc()">
+                        <select id="withdraw-strategy" class="flex-1 min-w-0 border-2 border-gray-200 rounded-lg p-2 text-gray-700 font-medium focus:border-indigo-500 focus:outline-none" onchange="updateStrategyDesc()">
                             <option value="mode-b" selected>0. 模式B 完整版 (退休壓測：生活+快樂股息)</option>
                             <option value="happy">A. 模式A 快樂股息 (薪水養生活)</option>
                             <option value="fixed-pct">1. 固定百分比 (Fixed %)</option>
@@ -640,7 +640,7 @@
                             <option value="cape">6. 反市場動態 (逆勢加減碼)</option>
                             <option value="vpw">7. VPW 變動百分比 (Variable %)</option>
                         </select>
-                        <button onclick="runMonteCarlo(true)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-bold transition shadow-sm whitespace-nowrap">
+                        <button onclick="runMonteCarlo(true)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-bold transition shadow-sm whitespace-nowrap shrink-0">
                             <i class="fa-solid fa-play mr-1"></i>開始測試
                         </button>
                     </div>
@@ -696,23 +696,27 @@
             </div>
 
             <div class="card relative">
-                <div class="mb-8 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
+                <div class="mb-8">
                     <h4 class="text-sm font-bold text-gray-600 mb-3 pl-3 border-l-4 border-gray-400">資產累積詳細數據 (萬元)</h4>
+                    <div class="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
                     <table class="w-full min-w-[600px] text-sm text-center border border-gray-200 rounded-lg overflow-hidden table-fixed" id="mc-detail-table">
                         <thead class="bg-gray-100 text-gray-700 font-bold">
                             <tr id="mc-detail-table-head"></tr>
                         </thead>
                         <tbody id="mc-detail-table-body" class="bg-white divide-y divide-gray-100 font-mono-num text-gray-800"></tbody>
                     </table>
+                    </div>
                 </div>
-                <div class="mb-8 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
+                <div class="mb-8">
                     <h4 class="text-sm font-bold text-orange-600 mb-3 pl-3 border-l-4 border-orange-400">預估每年可提領生活費 (萬元)</h4>
+                    <div class="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
                     <table class="w-full min-w-[600px] text-sm text-center border border-gray-200 rounded-lg overflow-hidden table-fixed" id="mc-withdraw-table">
                         <thead class="bg-orange-50 text-orange-800 font-bold">
                             <tr id="mc-withdraw-table-head"></tr>
                         </thead>
                         <tbody id="mc-withdraw-table-body" class="bg-white divide-y divide-gray-100 font-mono-num text-gray-800"></tbody>
                     </table>
+                    </div>
                     <p class="text-xs text-gray-400 mt-2">* 此表顯示在不同市場情境下，依照所選策略實際能提領的金額（已含通膨調整）。</p>
                 </div>
                 <div class="flex justify-between items-center mb-6 border-t pt-6 border-gray-200">
@@ -2592,7 +2596,7 @@
                       </td>`;
             points.forEach(y => {
                 if(y<=years) {
-                    h += `<th class="p-3 w-auto">第 ${y} 年<br><span class="text-xs font-normal text-gray-500">(${now+y}年)</span></th>`;
+                    h += `<th class="py-3 px-1 w-auto whitespace-nowrap">第 ${y} 年<br><span class="text-xs font-normal text-gray-500">(${now+y}年)</span></th>`;
                     r1 += `<td class="p-3 font-bold text-green-600 privacy-target align-middle">${fmtMoney(low[y])}</td>`;
                     r2 += `<td class="p-3 font-bold text-blue-600 privacy-target align-middle">${fmtMoney(mid[y])}</td>`;
                     r3 += `<td class="p-3 font-bold text-red-600 privacy-target align-middle">${fmtMoney(high[y])}</td>`;
